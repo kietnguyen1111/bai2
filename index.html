@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20252 IT1110 THDC Quiz 02 Biểu diễn dữ liệu trong máy tính</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #e2e8f0;
+            padding: 20px; 
+            color: #1e293b;
+        }
+        .quiz-container { 
+            background-color: white; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
+            max-width: 800px; 
+            margin: auto; 
+        }
+        h2 { 
+            color: #0f766e;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .question-block { 
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px; 
+            border: 1px solid #e2e8f0;
+        }
+        .question-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .options label { 
+            display: block; 
+            margin-bottom: 12px; 
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .options label:hover {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        input[type="checkbox"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            vertical-align: middle;
+        }
+        button { 
+            background-color: #0f766e; 
+            color: white; 
+            padding: 14px 28px; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: bold;
+            display: block;
+            margin: 30px auto 0;
+            transition: background-color 0.2s;
+        }
+        button:hover { 
+            background-color: #115e59; 
+        }
+        #result-container { 
+            margin-top: 25px; 
+            text-align: center;
+            font-size: 22px; 
+        }
+        .feedback { 
+            font-weight: bold; 
+            display: none; 
+            margin-top: 15px; 
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .correct-feedback { 
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+        .wrong-feedback { 
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h2>20252 IT1110 THDC Quiz 02 Biểu diễn dữ liệu trong máy tính</h2>
+        <div id="quiz-form">
+            
+            <div class="question-block">
+                <div class="question-title">1. Các lỗi có thể xảy ra khi nhân 2 số thực biểu diễn theo chuẩn IEEE 754 (google)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q1" value="A"> Tràn số : tích 2 số quá lớn --> thành "∞" (Infinity, ±Inf)</label>
+                    <label><input type="checkbox" name="q1" value="B"> Mất số: Tích 2 số quá bé --> thành 0</label>
+                    <label><input type="checkbox" name="q1" value="C"> Mất độ chính xác do làm tròn số</label>
+                    <label><input type="checkbox" name="q1" value="D"> Lỗi "Not a Number": VD> nhân 0 và ∞, hoặc nhân số bất kỳ với NaN</label>
+                    <label><input type="checkbox" name="q1" value="E"> Khi thực hiện trên các phần cứng khác nhau có thể kết quả khác nhau (do thứ tự thực hiện). VD (A×B)+C Một số phần cứng có thể thực hiện nhân rồi cộng, hoặc song song cộng và nhân</label>
+                </div>
+                <div class="feedback" id="feedback-q1"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">2. Những khẳng định nào sau đây là đúng về thuật toán chia 2 số nguyên trong máy tính</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q2" value="A"> Trong phép chia số nguyên có dấu, dấu của thương phụ thuộc vào dấu của số bị chia và số chia.</label>
+                    <label><input type="checkbox" name="q2" value="B"> Trong nhiều thuật toán chia, dấu của thương được xác định bằng XOR của hai bit dấu.</label>
+                    <label><input type="checkbox" name="q2" value="C"> Phần dư luôn có cùng dấu với số chia.</label>
+                    <label><input type="checkbox" name="q2" value="D"> Cách phổ biến là chuyển hai số về số dương tương ứng (trị tuyệt đối), thực hiện phép chia, sau đó gán lại dấu cho thương.</label>
+                    <label><input type="checkbox" name="q2" value="E"> Phép chia thường chậm hơn phép cộng hoặc nhân.</label>
+                </div>
+                <div class="feedback" id="feedback-q2"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">3. Số thực dấu phẩy động (float, double) có thể gây sai số làm tròn và sai số tích lũy. Trong những trường hợp thực tế nào sau đây không nên dùng số thực dấu phẩy động để biểu diễn dữ liệu? (Chú ý. Bỏ qua vấn đề về lãng phí bộ nhớ!)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q3" value="A"> Biểu diễn số tiền trong hệ thống ngân hàng (ví dụ: 125000.35 VNĐ).</label>
+                    <label><input type="checkbox" name="q3" value="B"> Lưu tổng số người tham gia một sự kiện.</label>
+                    <label><input type="checkbox" name="q3" value="C"> Tính tọa độ vật thể trong mô phỏng vật lý hoặc đồ họa 3D.</label>
+                    <label><input type="checkbox" name="q3" value="D"> Lưu số lượng sản phẩm tồn kho trong kho hàng.</label>
+                    <label><input type="checkbox" name="q3" value="E"> Lưu thời gian hệ thống tính theo mili-giây trong hệ điều hành.</label>
+                    <label><input type="checkbox" name="q3" value="F"> Biểu diễn giá trị đo từ cảm biến nhiệt độ cần độ chính xác tới 0.01°C.</label>
+                    <label><input type="checkbox" name="q3" value="G"> Lưu số tiền lãi cộng dồn trong hệ thống tài chính kế toán trong nhiều năm.</label>
+                </div>
+                <div class="feedback" id="feedback-q3"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">4. Trong biểu diễn số thực theo chuẩn IEEE 754 thì phần giá trị (MANTISA) sẽ là</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q4" value="A"> là phần thập phân của số đó trong hệ 2 sau khi đưa về dạng 1.aaaa</label>
+                    <label><input type="checkbox" name="q4" value="B"> là phần thập phân của số đó trong hệ 2 sau khi đưa về dạng 0.aaaa</label>
+                    <label><input type="checkbox" name="q4" value="C"> là phần thập phân của số trong hệ 16</label>
+                    <label><input type="checkbox" name="q4" value="D"> là phần thập phân của số trong hệ 10</label>
+                    <label><input type="checkbox" name="q4" value="E"> là cả phần nguyên và phần thập phân của số đó trong hệ 2 sau khi đưa về dạng 1.aaaa</label>
+                </div>
+                <div class="feedback" id="feedback-q4"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">5. Đâu là khẳng định đúng Khi biểu diễn số thực trong máy tính</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q5" value="A"> Có thể biểu diễn chính xác mọi số thực trong máy tính</label>
+                    <label><input type="checkbox" name="q5" value="B"> Số thực biểu diễn trong máy tính chỉ tràn khi giá trị cần biểu diễn quá lớn</label>
+                    <label><input type="checkbox" name="q5" value="C"> Biểu diễn số thực trong máy tính dùng dấu phẩy động nên có thể dẫn đến sai số làm tròn</label>
+                    <label><input type="checkbox" name="q5" value="D"> Việc tính toán dùng số tốn kém nhiều hơn so với số nguyên (tốc độ xử lý số thực chậm hơn so với số nguyên)</label>
+                </div>
+                <div class="feedback" id="feedback-q5"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">6. Để nhân hai số thực A * B được biểu diễn theo chuẩn IEEE 754 ta cần thực hiện những công việc gì. (VD. 5.5 * (-2.75)1 số sẽ gồm 3 phần: &lt;Dấu&gt; &lt;Mũ&gt; &lt;Giá trị thập phân&gt;. &lt;Phần định trị&gt; của 1 số sẽ = 1 + &lt;Giá trị thập phân&gt; (google))</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q6" value="A"> Dấu của kết quả sẽ là tổng hợp dấu của 2 số A và B (thường dùng phép &lt;dấu A&gt; XOR &lt;Dấu B&gt;)</label>
+                    <label><input type="checkbox" name="q6" value="B"> Phần mũ của kết quả sẽ là mũ của A + B (sau khi đã trừ đi độ lệch mũ của cả 2): &lt;Mũ A&gt; - &lt;độ lệch mũ&gt; + &lt;Mũ B&gt; - &lt;độ lệch mũ&gt;</label>
+                    <label><input type="checkbox" name="q6" value="C"> Phần mũ của kết quả sẽ là mũ của A + B - độ lệch mũ: &lt;Mũ A&gt; + &lt;Mũ B&gt; - &lt;độ lệch mũ&gt;</label>
+                    <label><input type="checkbox" name="q6" value="D"> Phần thập phân sẽ là &lt;Thập phân A&gt; * &lt;thập phân B&gt; và không cần hiệu chỉnh</label>
+                    <label><input type="checkbox" name="q6" value="E"> Phần thập phân sẽ là &lt;Phần định trị A&gt;*&lt;Phần định trị B&gt; - cần hiệu chỉnh lại về dạng 1.aaaaa</label>
+                    <label><input type="checkbox" name="q6" value="F"> Sau khi nhân phần định trị, thập phân của kết quả sẽ cần điều chỉnh lại nếu phần nguyên không phải là 1, cần thay đổi phần mũ nếu có dịch</label>
+                </div>
+                <div class="feedback" id="feedback-q6"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">7. Cần biểu diễn 1 đoạn âm thanh vào máy tính với:<br>+ thời lượng 90s<br>+ tần số lấy mẫu 44.1kHz<br>+ độ phân giải mẫu 24 bit<br>Hãy tính kích thước lưu trữ (1MB = 1000kB)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q7" value="A"> Kích thước lưu trữ là 95,256,000 bits</label>
+                    <label><input type="checkbox" name="q7" value="B"> Kích thước lưu trữ là 95 MB</label>
+                    <label><input type="checkbox" name="q7" value="C"> Kích thước lưu trữ là 94 MB</label>
+                    <label><input type="checkbox" name="q7" value="D"> Kích thước lưu trữ là 95,040,000 Bytes</label>
+                </div>
+                <div class="feedback" id="feedback-q7"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">8. Khẳng định nào sau đây là đúng về nhân 2 số nguyên biểu diễn bằng mã bù 2 trong máy tính</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q8" value="A"> Khi nhân hai số nguyên n-bit, kết quả đầy đủ có thể cần tối đa 2n bit để biểu diễn.</label>
+                    <label><input type="checkbox" name="q8" value="B"> Có thể dùng Booth để tối ưu khi nhân 2 số có dấu.</label>
+                    <label><input type="checkbox" name="q8" value="C"> Phép nhân hai số nguyên luôn cho kết quả chính xác tuyệt đối, không có sai số như số thực (trừ tràn số).</label>
+                    <label><input type="checkbox" name="q8" value="D"> Trong nhiều CPU, phép nhân số nguyên được thực hiện bằng phần cứng chuyên dụng.</label>
+                </div>
+                <div class="feedback" id="feedback-q8"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">9. Trong máy tính, khi chuyển đổi kiểu dữ liệu số nguyên từ n bit sang n+m bit (mở rộng số bit), các phát biểu nào sau đây là đúng?</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q9" value="A"> Khi mở rộng số nguyên không dấu (unsigned) từ n bit lên n+m bit, các bit mới ở phía trái được điền bằng 0.</label>
+                    <label><input type="checkbox" name="q9" value="B"> Khi mở rộng số nguyên có dấu từ n bit lên n+m bit, các bit mới được điền bằng bản sao của bit dấu (bit trái nhất).</label>
+                    <label><input type="checkbox" name="q9" value="C"> Khi mở rộng số nguyên có dấu chỉ cần điền thêm 0 ở bên trái.</label>
+                    <label><input type="checkbox" name="q9" value="D"> Khi mở rộng số nguyên không dấu, bit cao nhất của số ban đầu trở thành bit dấu.</label>
+                    <label><input type="checkbox" name="q9" value="E"> Mở rộng bit sẽ làm giảm độ chính xác của số</label>
+                </div>
+                <div class="feedback" id="feedback-q9"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">10. Việc dùng mã bù hai để biểu diễn số nguyên có dấu trong máy tính có ưu điểm gì</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q10" value="A"> chỉ có 1 giá trị 0 duy nhất</label>
+                    <label><input type="checkbox" name="q10" value="B"> giới hạn số bit dùng biểu diễn</label>
+                    <label><input type="checkbox" name="q10" value="C"> tất cả các phép toán (cộng, trừ, nhân, chia) quy về phép toán cộng với số dương</label>
+                    <label><input type="checkbox" name="q10" value="D"> phép cộng và trừ chuyển hết về cộng số dương</label>
+                    <label><input type="checkbox" name="q10" value="E"> tính toán nhanh hơn việc dùng bit dấu biểu diễn số âm</label>
+                </div>
+                <div class="feedback" id="feedback-q10"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">11. Trong máy tính, video được biểu diễn và lưu trữ bằng nhiều thành phần như khung hình, tốc độ khung hình, độ phân giải và phương pháp nén. Các phát biểu nào sau đây là đúng về biểu diễn video trong máy tính?</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q11" value="A"> Frame rate (FPS) là số lượng khung hình được hiển thị trong một giây.</label>
+                    <label><input type="checkbox" name="q11" value="B"> Độ phân giải video cho biết số lượng pixel theo chiều ngang và chiều dọc của mỗi khung hình.</label>
+                    <label><input type="checkbox" name="q11" value="C"> Video số luôn được lưu dưới dạng không nén để đảm bảo chất lượng.</label>
+                    <label><input type="checkbox" name="q11" value="D"> Trong nhiều chuẩn nén video, không phải tất cả các frame đều lưu toàn bộ hình ảnh, một số frame chỉ lưu sự khác biệt so với frame trước.</label>
+                </div>
+                <div class="feedback" id="feedback-q11"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">12. Đâu là các khẳng định đúng giữa các bộ mã Unicode UTF-8, UTF-16, UTF-32 và UTF-7 (Google)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q12" value="A"> UTF-8 Phổ biến nhất, đặc biệt trên Web, hệ điều hành, API,...</label>
+                    <label><input type="checkbox" name="q12" value="B"> UTF-7 chỉ được dùng trên các hệ thống 7-bit ASCII (ví dụ: email cũ, SMS).</label>
+                    <label><input type="checkbox" name="q12" value="C"> UTF-32 là bộ mã truy xuất các ký tự nhanh nhất</label>
+                    <label><input type="checkbox" name="q12" value="D"> UTF-16 và UTF-8 tương thích ngược với bảng mã ASCII</label>
+                </div>
+                <div class="feedback" id="feedback-q12"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">13. Đây là khẳng định đúng về biểu diễn số thực trong máy tính theo chuẩn IEEE 754/85</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q13" value="A"> Số thực biểu diễn trong máy tính dưới dạng dấu phẩy động</label>
+                    <label><input type="checkbox" name="q13" value="B"> Tồn tại 2 số 0 khác nhau</label>
+                    <label><input type="checkbox" name="q13" value="C"> Có một số tổ hợp đặc biệt biểu diễn cho giá trị vô cùng và NaN</label>
+                    <label><input type="checkbox" name="q13" value="D"> Có thể biểu diễn chính xác cho mọi giá trị nếu dùng số bit lớn</label>
+                </div>
+                <div class="feedback" id="feedback-q13"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">14. khi tìm biểu diễn của 1 số âm a trong mã bù 2 của 8 bit thì ta cần làm gì</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q14" value="A"> lấy 2^n - a</label>
+                    <label><input type="checkbox" name="q14" value="B"> đảo bit của số dương a tương ứng</label>
+                    <label><input type="checkbox" name="q14" value="C"> đảo bit của số dương a tương ứng, sau đó cộng thêm 1</label>
+                    <label><input type="checkbox" name="q14" value="D"> thêm bit 1 vào trước biểu diễn của số dương a tương ứng</label>
+                </div>
+                <div class="feedback" id="feedback-q14"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">15. Giả sử trong máy tính, để biểu diễn số nguyên ta có thể dùng các chuỗi bit có độ dài lần lượt là 8, 16, 32, 64 bit. Để biểu diễn cho các giá trị số nguyên KHÔNG dấu sau, đâu là khẳng định đúng</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q15" value="A"> Biển diễn số 123456 có thể dùng chuỗi bit có độ dài lần lượt là 8, 16, 32, 64 bit</label>
+                    <label><input type="checkbox" name="q15" value="B"> Biển diễn số 345456 có thể dùng chuỗi bit có độ dài lần lượt là 16, 32, 64 bit</label>
+                    <label><input type="checkbox" name="q15" value="C"> Biển diễn số 34565456 có thể dùng chuỗi bit có độ dài lần lượt là 32, 64 bit</label>
+                    <label><input type="checkbox" name="q15" value="D"> Biển diễn số 34563434355456 có thể dùng chuỗi bit có độ dài lần lượt là 32, 64 bit</label>
+                    <label><input type="checkbox" name="q15" value="E"> Biển diễn số 34563434367567657566756755656 có thể dùng chuỗi bit có độ dài lần lượt là 64 bit</label>
+                </div>
+                <div class="feedback" id="feedback-q15"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">16. Khi nhân 2 số nguyên có dấu (biểu diễn bằng mã bù 2), đâu là các khẳng định đúng</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q16" value="A"> Nhân trực tiếp như số nguyên không dấu mà không cần chuyển đổi gì cả</label>
+                    <label><input type="checkbox" name="q16" value="B"> Có thể chuyển 2 số về số dương tương ứng (số không dấu) để nhân, sau đó xét dấu của kết quả dựa trên dấu 2 số đầu vào.</label>
+                    <label><input type="checkbox" name="q16" value="C"> Dùng thuật toán nhân số có dấu riêng, ví dự như thuật toán Booth</label>
+                    <label><input type="checkbox" name="q16" value="D"> Nhân 2 số trái dấu không thể dẫn đến tràn số.</label>
+                </div>
+                <div class="feedback" id="feedback-q16"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">17. Đâu là tổ hợp biểu diễn số ∞ (vô cùng) trong chuẩn IEEE 754 dùng 32 bit</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q17" value="A"> 0111 1111 1111 1111 1111 1111 1111 1111</label>
+                    <label><input type="checkbox" name="q17" value="B"> 1111 1111 1111 0000 0000 0000 0000 0000</label>
+                    <label><input type="checkbox" name="q17" value="C"> 1111 1111 1111 1111 1111 1111 1111 1111</label>
+                    <label><input type="checkbox" name="q17" value="D"> 1111 1111 1000 0000 0000 0000 0000 0000</label>
+                    <label><input type="checkbox" name="q17" value="E"> 0111 1111 1111 0000 0000 0000 0000 0000</label>
+                    <label><input type="checkbox" name="q17" value="F"> 0111 1111 1000 0000 0000 0000 0000 0000</label>
+                </div>
+                <div class="feedback" id="feedback-q17"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">18. Với số nguyên không dấu dùng 8 bit, để tìm xem tổng 2 số có bị tràn số và giá trị thu được sau khi tràn là bao nhiêu ta sẽ làm gì ?</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q18" value="A"> So sánh tổng giá trị thu được với 256, giá trị tràn sẽ là tổng trừ đi 256 nếu tràn</label>
+                    <label><input type="checkbox" name="q18" value="B"> So sánh tổng giá trị thu được với 255, giá trị tràn sẽ là tổng trừ đi 255 nếu tràn</label>
+                    <label><input type="checkbox" name="q18" value="C"> không thể tràn số khi cộng 2 số không dấu</label>
+                    <label><input type="checkbox" name="q18" value="D"> So sánh tổng giá trị thu được với 256, giá trị tràn sẽ là 256 trừ đi tổng nếu tràn</label>
+                </div>
+                <div class="feedback" id="feedback-q18"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">19. Khi biểu diễn âm thanh vào trong máy tính, đâu là khẳng định đúng</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q19" value="A"> Tín hiệu âm thanh cần được rời rạc hóa (số hóa) để đưa vào máy tính</label>
+                    <label><input type="checkbox" name="q19" value="B"> Âm thanh được mã hóa trong máy tính để tiết kiệm bộ nhớ (chuẩn mã hóa như MP3, AAC, Ogg Vorbis, FLAC, và WMA)</label>
+                    <label><input type="checkbox" name="q19" value="C"> Tần số lấy mẫu càng nhỏ thì càng tốt (muốn tăng chất lượng âm thanh chỉ cần giảm tần số lấy mẫu)</label>
+                    <label><input type="checkbox" name="q19" value="D"> Độ phân giải mẫu càng lớn càng tốt (mã hóa mẫu bằng càng nhiều bit chất lượng sẽ tốt)</label>
+                </div>
+                <div class="feedback" id="feedback-q19"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">20. Cho biểu diễn của số thực theo chuẩn IEEE 754 viết gọn dưới dạng hệ 16 là C1 01 00 01 thì đâu là khẳng định về số thực này đúng</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q20" value="A"> đây là số dương</label>
+                    <label><input type="checkbox" name="q20" value="B"> đây là số âm</label>
+                    <label><input type="checkbox" name="q20" value="C"> đây là số có nhiều hơn 5 chữ số phần thập phân có nghĩa(khi chuyển sang dạng dấu phẩy tĩnh)</label>
+                    <label><input type="checkbox" name="q20" value="D"> đây là số có ít hơn 5 chữ số phần thập phân có nghĩa (khi chuyển sang dạng dấu phẩy tĩnh)</label>
+                </div>
+                <div class="feedback" id="feedback-q20"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">21. Khẳng định nào sau đây về biểu diễn văn bản trong máy tính là đúng</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q21" value="A"> Đơn vị nhỏ nhất khi biểu diễn văn bản là ký tự</label>
+                    <label><input type="checkbox" name="q21" value="B"> Bảng mã ASCII luôn biểu diễn 1 ký tự dùng 7 bit</label>
+                    <label><input type="checkbox" name="q21" value="C"> Bảng mã Unicode UTF-8 luôn biểu diễn 1 ký tự dùng 8 bit</label>
+                    <label><input type="checkbox" name="q21" value="D"> Bảng mã Unicode UTF-8 là phổ biến nhất trên máy tính</label>
+                    <label><input type="checkbox" name="q21" value="E"> So với các cách lưu trữ bằng mã Unicode UTF-8 và UTF-16 thì UTF-32 là cách mã hóa cần nhiều bộ nhớ nhất</label>
+                </div>
+                <div class="feedback" id="feedback-q21"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">22. Đâu được coi là nhược điểm của cách biểu diễn diễn số thực theo chuẩn IEEE 785</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q22" value="A"> Không thể biểu diễn chính xác tất cả số thực</label>
+                    <label><input type="checkbox" name="q22" value="B"> Sai số làm tròn có thể tích lũy, gây lỗi nghiêm trọng</label>
+                    <label><input type="checkbox" name="q22" value="C"> Phạm vi số lớn nhưng có khoảng cách không đồng đều</label>
+                    <label><input type="checkbox" name="q22" value="D"> So sánh bằng với số thực không đáng tin cậy</label>
+                </div>
+                <div class="feedback" id="feedback-q22"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">23. Đâu là các khẳng định đúng khi chia 2 số nguyên có dấu biểu diễn dùng mã bù 2 (VD. A/B)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q23" value="A"> Nếu 2 số trái dấu, kết quả là số âm</label>
+                    <label><input type="checkbox" name="q23" value="B"> Chuyển số âm về số dương tương ứng trước khi chia</label>
+                    <label><input type="checkbox" name="q23" value="C"> Số dư sẽ cùng dấu với số chia (số B)</label>
+                    <label><input type="checkbox" name="q23" value="D"> Số dư sẽ cùng dấu với số bị chia (số A)</label>
+                    <label><input type="checkbox" name="q23" value="E"> -15 / 6 kết quả là -3 và dư 3</label>
+                </div>
+                <div class="feedback" id="feedback-q23"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">24. Những trường hợp nào sau đây là hiện tượng tràn số với số nguyên trên máy tính</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q24" value="A"> Tổng 2 số nguyên dương (không dấu) lớn bằng 1 số nguyên dương nhỏ hơn</label>
+                    <label><input type="checkbox" name="q24" value="B"> Tổng 2 số nguyên âm thành 1 số nguyên dương</label>
+                    <label><input type="checkbox" name="q24" value="C"> Tổng 2 số nguyên dương thành 1 số nguyên âm</label>
+                    <label><input type="checkbox" name="q24" value="D"> Hiệu 2 số nguyên (có dấu) thành 1 số nguyên nhỏ hơn</label>
+                    <label><input type="checkbox" name="q24" value="E"> Hiệu 2 số nguyên (không dấu) thành 1 số nguyên lớn hơn</label>
+                </div>
+                <div class="feedback" id="feedback-q24"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">25. Trong máy tính, hình ảnh có thể được biểu diễn bằng nhiều phương pháp khác nhau tùy theo mục đích lưu trữ và xử lý. Các phát biểu nào sau đây là đúng về các phương pháp biểu diễn hình ảnh trong máy tính?</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q25" value="A"> Ảnh bitmap (raster) biểu diễn hình ảnh bằng ma trận các điểm ảnh (pixel).</label>
+                    <label><input type="checkbox" name="q25" value="B"> Ảnh vector biểu diễn hình ảnh bằng các đối tượng hình học như đường thẳng, đường cong, đa giác.</label>
+                    <label><input type="checkbox" name="q25" value="C"> Ảnh bitmap luôn giữ nguyên chất lượng khi phóng to.</label>
+                    <label><input type="checkbox" name="q25" value="D"> Ảnh vector có thể phóng to hoặc thu nhỏ mà không bị vỡ hình.</label>
+                    <label><input type="checkbox" name="q25" value="E"> Trong ảnh bitmap màu, mỗi pixel thường được biểu diễn bằng các kênh màu như RGB.</label>
+                    <label><input type="checkbox" name="q25" value="F"> Ảnh vector không phù hợp để biểu diễn ảnh chụp từ camera.</label>
+                </div>
+                <div class="feedback" id="feedback-q25"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">26. ADC là viết tắt của quá trình gì?</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q26" value="A"> Chuyển dữ liệu liên tục thành dữ liệu số</label>
+                    <label><input type="checkbox" name="q26" value="B"> chuyển dữ liệu đã số hóa thành tín hiệu vật lý ở dạng ban đầu</label>
+                    <label><input type="checkbox" name="q26" value="C"> quá trình khuếch đại tín hiệu đầu vào</label>
+                    <label><input type="checkbox" name="q26" value="D"> quá trình lấy mẫu dữ liệu đầu vào hoặc đầu ra</label>
+                </div>
+                <div class="feedback" id="feedback-q26"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">27. Nhược điểm của cách biểu diễn số nguyên dùng mã bù 2 so với cách dùng mã dấu-magnitude (dùng bit 0/1 ở đầu để xác định số âm/dương)</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q27" value="A"> Phạm vi số nguyên bị giới hạn bởi số lượng bit (8/16/32/64 bit)</label>
+                    <label><input type="checkbox" name="q27" value="B"> Xác định giá trị của số có dấu phức tạp hơn</label>
+                    <label><input type="checkbox" name="q27" value="C"> So sánh số nguyên (có dấu và không dấu) và thao tác trên bit phức tạp hơn</label>
+                    <label><input type="checkbox" name="q27" value="D"> Mở rộng sang kích thước biểu diễn phức tạp hơn</label>
+                    <label><input type="checkbox" name="q27" value="E"> Phép chia số âm khó xử lý hơn</label>
+                </div>
+                <div class="feedback" id="feedback-q27"></div>
+            </div>
+            
+            <div class="question-block">
+                <div class="question-title">28. Đâu là (các) khẳng định đúng về biểu diễn số nguyên trong máy tính</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q28" value="A"> Máy tính 32 bit chỉ có thể xử lý số nguyên 32 bit</label>
+                    <label><input type="checkbox" name="q28" value="B"> Máy tính 32 bit chỉ có thể xử lý số nguyên 16, 32 bit</label>
+                    <label><input type="checkbox" name="q28" value="C"> Máy tính 32 bit có thể xử lý số nguyên 16, 32, 64 bit</label>
+                    <label><input type="checkbox" name="q28" value="D"> Máy tính 64 bit chỉ có thể xử lý số nguyên 64 bit</label>
+                    <label><input type="checkbox" name="q28" value="E"> Máy tính 64 bit có thể xử lý số nguyên 16, 32, 64, 128, 256 bit (với phần cứng mở rộng hỗ trợ)</label>
+                    <label><input type="checkbox" name="q28" value="F"> Máy tính 32 bit không thể xử lý số nguyên 128 bit nếu không có phần cứng mở rộng hỗ trợ</label>
+                </div>
+                <div class="feedback" id="feedback-q28"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">29. Số nguyên có dấu biểu diễn dùng 8 bit sau, đâu là khẳng định đúng khi ta tăng dải biểu diễn lên 16 bit</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q29" value="A"> 1000 1000 sẽ thành 0000 0000 1000 1000</label>
+                    <label><input type="checkbox" name="q29" value="B"> 1000 1000 sẽ thành 1000 0000 1000 1000</label>
+                    <label><input type="checkbox" name="q29" value="C"> 1000 1000 sẽ thành 1111 1111 1000 1000</label>
+                    <label><input type="checkbox" name="q29" value="D"> 0010 1000 sẽ thành 1111 1111 0010 1000</label>
+                    <label><input type="checkbox" name="q29" value="E"> 0010 1000 sẽ thành 0111 1111 0010 1000</label>
+                    <label><input type="checkbox" name="q29" value="F"> 0010 1000 sẽ thành 0000 0000 0010 1000</label>
+                </div>
+                <div class="feedback" id="feedback-q29"></div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">30. Khi biểu diễn số nguyên trong máy tính dùng 16 bit, đâu là khẳng định đúng</div>
+                <div class="options">
+                    <label><input type="checkbox" name="q30" value="A"> Với số nguyên không dấu, nếu A+B > 2^16-1 thì giá trị nhận được sẽ là A+B - 2^16</label>
+                    <label><input type="checkbox" name="q30" value="B"> Với số nguyên không dấu, nếu A+B > 2^16-1 thì giá trị nhận được sẽ là 2^16 - (A+B)</label>
+                    <label><input type="checkbox" name="q30" value="C"> Với số nguyên có dấu, A+B > 2^15-1 thì giá trị nhận được sẽ là âm của A+B - 2^15</label>
+                    <label><input type="checkbox" name="q30" value="D"> Với số nguyên có dấu, A+B > 2^15-1 thì giá trị nhận được sẽ là âm của 2^16 - (A+B)</label>
+                    <label><input type="checkbox" name="q30" value="E"> Với số nguyên có dấu, A+B > 2^15-1 thì giá trị nhận được sẽ là âm của 2^15 - (A+B)</label>
+                </div>
+                <div class="feedback" id="feedback-q30"></div>
+            </div>
+
+        </div>
+        <button onclick="gradeQuiz()">Nộp bài</button>
+        <div id="result-container"></div>
+    </div>
+
+    <script>
+        const answerKey = {
+            q1: ["A", "B", "C", "D", "E"],
+            q2: ["A", "B", "D", "E"],
+            q3: ["A", "B", "D", "G"],
+            q4: ["A"],
+            q5: ["C", "D"],
+            q6: ["A", "C", "E", "F"],
+            q7: ["A"],
+            q8: ["A", "B", "C", "D"],
+            q9: ["A", "B"],
+            q10: ["A", "D"], 
+            q11: ["A", "B", "D"],
+            q12: ["A", "B", "C"],
+            q13: ["A", "C"],
+            q14: ["A", "C"],
+            q15: ["C"],
+            q16: ["B", "C"],
+            q17: ["D", "F"],
+            q18: ["A"],
+            q19: ["A", "B", "D"],
+            q20: ["B", "C"],
+            q21: ["A", "B", "D", "E"],
+            q22: ["A", "B", "C", "D"],
+            q23: ["A", "B", "D"],
+            q24: ["A", "B", "C", "E"],
+            q25: ["A", "B", "D", "E", "F"],
+            q26: ["A"],
+            q27: ["A", "D", "E"],
+            q28: ["C", "E", "F"],
+            q29: ["C", "F"],
+            q30: ["A", "D"]
+        };
+
+        function gradeQuiz() {
+            let totalScore = 0;
+            const totalQuestions = Object.keys(answerKey).length;
+
+            for (let questionId in answerKey) {
+                const selected = Array.from(document.querySelectorAll(`input[name="${questionId}"]:checked`)).map(el => el.value);
+                const correct = answerKey[questionId];
+                const feedbackEl = document.getElementById(`feedback-${questionId}`);
+                
+                feedbackEl.style.display = "block";
+                feedbackEl.className = "feedback";
+
+                const isExactMatch = (selected.length === correct.length) && selected.every(val => correct.includes(val));
+
+                if (isExactMatch) {
+                    totalScore++;
+                    feedbackEl.innerHTML = "✓ Chính xác! (1/1 Points)";
+                    feedbackEl.classList.add("correct-feedback");
+                } else {
+                    feedbackEl.innerHTML = "✗ Sai. (Cần chọn chính xác và đầy đủ các đáp án đúng)";
+                    feedbackEl.classList.add("wrong-feedback");
+                }
+            }
+
+            const resultContainer = document.getElementById('result-container');
+            resultContainer.innerHTML = `<strong>Điểm của bạn: <span style="color: #0f766e;">${totalScore} / ${totalQuestions}</span></strong>`;
+            
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
